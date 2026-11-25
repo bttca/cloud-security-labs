@@ -1,14 +1,12 @@
-# Lab 01: Linux Host Security Audit & Hardening
+# Host baseline & hardening (Arch Linux)
 
-## Environment
-- OS: Arch Linux (fish shell)
-- Scope: Local host exposure, active services, account/file permissions, firewall, and kernel network parameters
+Checked local host exposure and applied basic firewall and sysctl settings on Arch (fish).
 
-## Audit Findings
-- **Listening Sockets:** Local DNS on loopback, CUPS on loopback, mDNS/LLMNR via systemd-resolve, and browser UDP sockets; no sshd listener active.
-- **Active Services:** 17 running systemd services with no unexpected daemons.
-- **Privileged Accounts & Files:** Only UID 0 is root; /etc/passwd is -rw-r--r-- and /etc/shadow is -rw------- owned by root.
+## What I checked
+- **Sockets:** DNS and CUPS on loopback, mDNS/LLMNR via systemd-resolve, browser UDP sockets; no `sshd` listening.
+- **Services:** 17 active systemd services, nothing unexpected standing out.
+- **Users & perms:** Only UID 0 is `root`; `/etc/passwd` is `-rw-r--r--` and `/etc/shadow` is `-rw-------` (root-owned).
 
-## Hardening Applied
-- **Firewall:** Enabled ufw with default deny incoming and allow outgoing.
-- **Kernel:** Configured /etc/sysctl.d/99-hardening.conf and applied settings with sysctl --system.
+## Changes applied
+- **Firewall:** Turned on `ufw` (default deny incoming, allow outgoing).
+- **Kernel:** Wrote `/etc/sysctl.d/99-hardening.conf` and ran `sysctl --system`.
